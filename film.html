@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>The Stepmother’s Redemption – Ultimate Animated Short</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(#87ceeb, #dff6ff);
+      transition: background 3s;
+    }
+
+    /* Scene container */
+    #scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Background house */
+    .house {
+      position: absolute;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 220px;
+      height: 160px;
+      background: #8b4513;
+      border-radius: 10px;
+    }
+
+    .roof {
+      position: absolute;
+      top: -80px;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 110px solid transparent;
+      border-right: 110px solid transparent;
+      border-bottom: 80px solid #5a2d0c;
+    }
+
+    .door {
+      position: absolute;
+      bottom: 0;
+      left: 90px;
+      width: 40px;
+      height: 70px;
+      background: #3e1f08;
+    }
+
+    /* Trees */
+    .tree {
+      position: absolute;
+      bottom: 120px;
+      width: 60px;
+      height: 120px;
+    }
+
+    .tree .trunk {
+      width: 20px;
+      height: 60px;
+      background: #5b3a1a;
+      position: absolute;
+      bottom: 0;
+      left: 20px;
+    }
+
+    .tree .leaves {
+      width: 80px;
+      height: 80px;
+      background: green;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 40px;
+      left: -10px;
+    }
+
+    /* Characters */
+    .character {
+      position: absolute;
+      bottom: 120px;
+      transition: all 2s ease;
+    }
+
+    .body {
+      width: 120px;
+      height: 200px;
+      border-radius: 20px;
+      position: relative;
+    }
+
+    .head {
+      width: 90px;
+      height: 90px;
+      background: #ffd7b5;
+      border-radius: 50%;
+      position: absolute;
+      top: -80px;
+      left: 15px;
+    }
+
+    .eye {
+      width: 10px;
+      height: 10px;
+      background: black;
+      border-radius: 50%;
+      position: absolute;
+      top: 30px;
+      animation: blink 5s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      95%,
+      100% {
+        height: 10px;
+      }
+
+      97% {
+        height: 1px;
+      }
+    }
+
+    .eye.left {
+      left: 25px;
+    }
+
+    .eye.right {
+      right: 25px;
+    }
+
+    .mouth {
+      width: 30px;
+      height: 15px;
+      border-bottom: 3px solid black;
+      position: absolute;
+      bottom: 20px;
+      left: 30px;
+    }
+
+    #stepdaughter {
+      left: 15%;
+    }
+
+    #stepdaughter .body {
+      background: pink;
+    }
+
+    #stepmother {
+      left: 70%;
+    }
+
+    #stepmother .body {
+      background: purple;
+    }
+
+    #textBox {
+      position: absolute;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      padding: 10px;
+      color: #222;
+      text-shadow: 1px 1px 3px white;
+    }
+
+    /* Rain */
+    .rain {
+      position: absolute;
+      width: 2px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.7);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    /* Tears */
+    .tear {
+      position: absolute;
+      width: 6px;
+      height: 10px;
+      background: #00bfff;
+      border-radius: 50%;
+      animation: tearFall 2s linear forwards;
+    }
+
+    @keyframes tearFall {
+      to {
+        transform: translateY(40px);
+        opacity: 0;
+      }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: gold;
+      border-radius: 50%;
+      animation: sparkle 2s linear infinite;
+    }
+
+    @keyframes sparkle {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(3);
+        opacity: 0;
+      }
+    }
+
+    /* Stars */
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: 0.2;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Fade overlay */
+    #fade {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: black;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 2s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="scene">
+
+    <div class="house">
+      <div class="roof"></div>
+      <div class="door"></div>
+    </div>
+
+    <div class="tree" style="left:10%">
+      <div class="trunk"></div>
+      <div class="leaves"></div>
+    </div>
+
+    <div class="tree" style="right:10%">
+      <div class="trunk"></div>
+      <div class="leaves"></div>
+    </div>
+
+    <div id="stepdaughter" class="character">
+      <div class="body">
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="mouth" id="daughterMouth"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="stepmother" class="character">
+      <div class="body">
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="mouth" id="motherMouth"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="textBox">Click anywhere to begin the story...</div>
+    <div id="fade"></div>
+  </div>
+
+  <script>
+    const scenes = [
+      "Once upon a time, there lived a cruel stepmother.",
+      "She treated her stepdaughter with anger and coldness.",
+      "The poor girl cried alone beneath the dark storm.",
+      "But the stepmother saw her tears...",
+      "Guilt struck her heart like thunder.",
+      "She realized the pain she had caused.",
+      "Slowly, she walked toward the child.",
+    "I am truly sorry,\" she whispered.",
+      "The girl forgave her.",
+      "And warmth returned to their home forever."
+];
+
+    let index = 0;
+    let started = false;
+    const textBox = document.getElementById("textBox");
+    const fade = document.getElementById("fade");
+    const daughterMouth = document.getElementById("daughterMouth");
+    const motherMouth = document.getElementById("motherMouth");
+    const stepmother = document.getElementById("stepmother");
+
+    function speak(text) {
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.volume = 1;
+      msg.rate = 0.9;
+      msg.pitch = 1;
+      speechSynthesis.speak(msg);
+    }
+
+    function rain() {
+      for (let i = 0; i < 100; i++) {
+        const r = document.createElement("div");
+        r.className = "rain";
+        r.style.left = Math.random() * 100 + "vw";
+        r.style.animationDuration = (Math.random() + 0.5) + "s";
+        document.body.appendChild(r);
+      }
+    }
+
+    function stars() {
+      for (let i = 0; i < 80; i++) {
+        const s = document.createElement("div");
+        s.className = "star";
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.top = Math.random() * 50 + "vh";
+        document.body.appendChild(s);
+      }
+    }
+
+    function tears() {
+      const t = document.createElement("div");
+      t.className = "tear";
+      t.style.left = "40px";
+      t.style.top = "40px";
+      document.querySelector("#stepdaughter .head").appendChild(t);
+      setTimeout(() => t.remove(), 2000);
+    }
+
+    function sparkles() {
+      for (let i = 0; i < 40; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = 40 + Math.random() * 20 + "vw";
+        s.style.bottom = 150 + Math.random() * 100 + "px";
+        document.body.appendChild(s);
+      }
+    }
+
+    function nextScene() {
+      if (index >= scenes.length) return;
+
+      fade.style.opacity = 1;
+      setTimeout(() => {
+        fade.style.opacity = 0;
+        textBox.textContent = scenes[index];
+        speak(scenes[index]);
+
+        switch (index) {
+          case 2:
+            document.body.style.background = "#4a6fa5";
+            rain();
+            tears();
+            daughterMouth.style.borderBottom = "none";
+            daughterMouth.style.borderTop = "3px solid black";
+            break;
+          case 4:
+            document.body.style.background = "#1e1e2f";
+            stars();
+            break;
+          case 6:
+            stepmother.style.left = "45%";
+            break;
+          case 7:
+            motherMouth.style.borderTop = "none";
+            motherMouth.style.borderBottom = "3px solid black";
+            break;
+          case 8:
+            sparkles();
+            break;
+          case 9:
+            document.body.style.background = "linear-gradient(#ffd700,#ffb6c1)";
+            break;
+        }
+
+        index++;
+        if (index < scenes.length) {
+          setTimeout(nextScene, 6000);
+        }
+      }, 2000);
+    }
+
+    document.body.addEventListener("click", () => {
+      if (!started) {
+        started = true;
+        nextScene();
+      }
+    });
+  </script>
+
+</body>
+
+</html>
